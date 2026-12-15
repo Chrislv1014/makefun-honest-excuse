@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Print one honest excuse for missing a deadline."""
 
+import os
 from pathlib import Path
 
 EXCUSE = (
@@ -31,7 +32,7 @@ def write_excuse(text, folder):
 
 def run():
     line = validate_excuse(EXCUSE)
-    write_excuse(line, Path.cwd())
+    write_excuse(line, Path(os.environ.get("MAKEFUN_OUTPUT_DIR", ".")))
     print(line)
     return 0
 
